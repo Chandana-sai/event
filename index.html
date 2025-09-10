@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalized Event Invitation</title>
+    
+    <style>
+        /* General Styling */
+        :root {
+            --primary-font: 'Playfair Display', serif;
+            --secondary-font: 'Poppins', sans-serif;
+            /* Pastel Palette */
+            --light-peach: #FFF0EB;
+            --soft-pink: #F7D9E0;
+            --mint-green: #E0FFF7;
+            --lavender: #E8E0FF;
+            --cream: #FFFDEB;
+            --text-dark: #4A4A4A;
+            --text-light: #6B6B6B;
+            --accent-gold: #B8860B; /* Muted Gold for accents */
+        }
+        body {
+            font-family: var(--secondary-font);
+            margin: 0;
+            padding: 20px;
+            background-color: var(--light-peach); /* Default pastel background */
+            color: var(--text-dark);
+            transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .header h1 {
+            font-family: var(--primary-font);
+            color: var(--accent-gold);
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+        .tab-selector {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .tab-selector button {
+            background-color: var(--soft-pink);
+            color: var(--text-dark);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px; /* More rounded */
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .tab-selector button:hover, .tab-selector button.active {
+            background-color: var(--accent-gold);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Invitation Container */
+        #invitation-container {
+            padding: 50px;
+            border-radius: 15px;
+            background-color: var(--cream); /* Soft cream background for invitation */
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1s ease-in-out;
+            border: 1px solid rgba(0,0,0,0.05); /* Subtle border */
+        }
+        .invitation-section {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .hero-section h1 {
+            font-family: var(--primary-font);
+            font-size: 4rem;
+            margin-bottom: 0.8rem;
+            color: var(--accent-gold);
+            line-height: 1.1;
+        }
+        .hero-section p {
+            font-style: italic;
+            font-size: 1.3rem;
+            color: var(--text-light);
+            margin-top: 0;
+        }
+        .family-section {
+            margin-top: 2.5rem;
+            margin-bottom: 3rem;
+        }
+        .family-section h2 {
+            font-family: var(--primary-font);
+            font-size: 2.2rem;
+            color: var(--text-dark);
+            margin-bottom: 0.8rem;
+        }
+        .family-section p {
+            font-size: 1.1rem;
+            margin: 0.4rem 0;
+            color: var(--text-light);
+        }
+        .details-section p {
+            font-size: 1.2rem;
+            margin: 0.7rem 0;
+            color: var(--text-dark);
+        }
+        .details-section strong {
+            color: var(--accent-gold);
+        }
+
+        /* Countdown Timer */
+        .countdown-section h3 {
+            font-family: var(--primary-font);
+            font-size: 1.8rem;
+            color: var(--accent-gold);
+            margin-bottom: 1.5rem;
+        }
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--text-dark);
+        }
+        .timer-box {
+            background: rgba(255, 255, 255, 0.4); /* Lighter, more subtle */
+            padding: 20px;
+            border-radius: 10px;
+            min-width: 80px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .timer-box p {
+            font-size: 0.9rem;
+            margin: 5px 0 0;
+            font-weight: normal;
+            color: var(--text-light);
+        }
+
+        /* RSVP Form & Buttons */
+        .rsvp-section {
+            margin-top: 50px;
+        }
+        .rsvp-section h3 {
+            font-family: var(--primary-font);
+            font-size: 1.8rem;
+            color: var(--accent-gold);
+            margin-bottom: 1.5rem;
+        }
+        #rsvp-form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        #rsvp-form input {
+            width: 70%;
+            max-width: 400px;
+            padding: 14px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            background-color: rgba(255,255,255,0.7);
+            transition: border-color 0.3s ease;
+        }
+        #rsvp-form input:focus {
+            border-color: var(--accent-gold);
+            outline: none;
+            box-shadow: 0 0 5px rgba(184, 134, 11, 0.3);
+        }
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        button, #share-link-btn, #copy-btn {
+            color: white;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .rsvp-submit-btn { background-color: #66BB6A; } /* Muted Green */
+        .save-date-btn { background-color: #5C6BC0; } /* Muted Blue */
+        .rsvp-submit-btn:hover { background-color: #4CAF50; transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        .save-date-btn:hover { background-color: #3F51B5; transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        .success-message {
+            color: #4CAF50;
+            font-weight: bold;
+            margin-top: 15px;
+            animation: fadeIn 0.5s ease-in-out;
+            font-size: 1.1rem;
+        }
+        .error-message {
+            color: #D32F2F; /* Muted Red */
+            font-weight: bold;
+            margin-top: 15px;
+            animation: fadeIn 0.5s ease-in-out;
+            font-size: 1.1rem;
+        }
+
+        /* Creator Tab */
+        #creator-tab {
+            padding: 30px;
+            background-color: var(--cream);
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            display: none; /* Hidden by default */
+            flex-direction: column; /* Stacks items vertically */
+            gap: 18px; /* More space between fields */
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        #creator-tab.active {
+            display: flex;
+        }
+        #creator-tab h2 {
+            font-family: var(--primary-font);
+            color: var(--accent-gold);
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        #creator-tab label {
+            font-weight: bold;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+            display: block; /* Ensures label is on its own line */
+        }
+        #creator-tab input, #creator-tab textarea {
+            width: 90%; /* Wider input fields */
+            max-width: 500px;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            background-color: white;
+            transition: border-color 0.3s ease;
+            align-self: center; /* Center inputs */
+        }
+        #creator-tab input:focus, #creator-tab textarea:focus {
+            border-color: var(--accent-gold);
+            outline: none;
+            box-shadow: 0 0 5px rgba(184, 134, 11, 0.3);
+        }
+        .theme-selector {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        .theme-selector button {
+            background-color: var(--lavender);
+            color: var(--text-dark);
+            padding: 10px 20px;
+            border-radius: 20px;
+            box-shadow: none; /* No extra shadow for theme buttons */
+        }
+        .theme-selector button:hover {
+            background-color: #C3B1E1; /* Slightly darker lavender */
+        }
+
+        #share-link-btn {
+            background-color: var(--accent-gold);
+            margin-top: 20px;
+            align-self: center;
+        }
+        #share-link-btn:hover {
+            background-color: #DAA520; /* Darker gold */
+        }
+        #generated-link-container {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column; /* Stack link and copy button */
+            gap: 10px;
+            align-items: center;
+        }
+        #generated-link-container label {
+            font-size: 1rem;
+            color: var(--text-light);
+        }
+        #generated-link-container input {
+            cursor: copy;
+            background-color: #f7f7f7;
+            text-align: center;
+            width: 80%; /* Adjust width for link */
+        }
+        #copy-btn {
+            background-color: #9E9E9E; /* Grey */
+            margin-left: 0; /* Remove margin-left */
+            width: fit-content;
+        }
+        #copy-btn:hover {
+            background-color: #757575;
+        }
+
+        /* Theme-specific Colors */
+        body.wedding-theme { background-color: var(--soft-pink); color: var(--text-dark); }
+        .wedding-theme #invitation-container { background-color: var(--cream); }
+        .wedding-theme .timer-box { background-color: rgba(255,255,255,0.6); color: var(--text-dark); }
+        .wedding-theme .btn-group .rsvp-submit-btn { background-color: #D4AF37; } /* Gold */
+        .wedding-theme .btn-group .save-date-btn { background-color: #B0C4DE; } /* Light Steel Blue */
+        .wedding-theme .hero-section h1, .wedding-theme .countdown-section h3, .wedding-theme .rsvp-section h3, .wedding-theme .details-section strong, .wedding-theme #creator-tab h2 { color: #D4AF37; } /* Gold */
+
+
+        body.birthday-theme { background-color: var(--mint-green); color: var(--text-dark); }
+        .birthday-theme #invitation-container { background-color: var(--cream); }
+        .birthday-theme .timer-box { background-color: rgba(255,255,255,0.6); color: var(--text-dark); }
+        .birthday-theme .btn-group .rsvp-submit-btn { background-color: #FF6F61; } /* Coral */
+        .birthday-theme .btn-group .save-date-btn { background-color: #87CEEB; } /* Sky Blue */
+        .birthday-theme .hero-section h1, .birthday-theme .countdown-section h3, .birthday-theme .rsvp-section h3, .birthday-theme .details-section strong, .birthday-theme #creator-tab h2 { color: #FF6F61; } /* Coral */
+
+
+        body.party-theme { background-color: var(--lavender); color: var(--text-dark); }
+        .party-theme #invitation-container { background-color: var(--cream); }
+        .party-theme .timer-box { background-color: rgba(255,255,255,0.6); color: var(--text-dark); }
+        .party-theme .btn-group .rsvp-submit-btn { background-color: #8A2BE2; } /* Blue Violet */
+        .party-theme .btn-group .save-date-btn { background-color: #BA55D3; } /* Medium Orchid */
+        .party-theme .hero-section h1, .party-theme .countdown-section h3, .party-theme .rsvp-section h3, .party-theme .details-section strong, .party-theme #creator-tab h2 { color: #8A2BE2; } /* Blue Violet */
+
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <header class="header">
+            <h1>Personalized Invitation</h1>
+            <div class="tab-selector">
+                <button data-tab="invitation-tab" class="active">Invitation</button>
+                <button data-tab="creator-tab">Customize</button>
+            </div>
+        </header>
+
+        <div id="invitation-tab">
+            <div id="invitation-container">
+                <div class="invitation-section hero-section">
+                    <h1 id="event-title"></h1>
+                    <p id="event-tagline"></p>
+                </div>
+                <div class="invitation-section family-section">
+                    <h2 id="person-name"></h2>
+                    <p id="parents-name"></p>
+                    <p id="relative-name"></p>
+                </div>
+                <div class="invitation-section details-section">
+                    <p><strong>Date:</strong> <span id="event-date"></span></p>
+                    <p><strong>Time:</strong> <span id="event-time"></span></p>
+                    <p><strong>Location:</strong> <span id="event-location"></span></p>
+                </div>
+                <div class="invitation-section countdown-section">
+                    <h3>Event Starts In:</h3>
+                    <div id="countdown-timer" class="timer">
+                        <div class="timer-box"><span id="days">00</span><p>Days</p></div>
+                        <div class="timer-box"><span id="hours">00</span><p>Hours</p></div>
+                        <div class="timer-box"><span id="minutes">00</span><p>Minutes</p></div>
+                        <div class="timer-box"><span id="seconds">00</span><p>Seconds</p></div>
+                    </div>
+                </div>
+                <div class="invitation-section rsvp-section">
+                    <h3>Kindly RSVP</h3>
+                    <form id="rsvp-form">
+                        <input type="text" id="rsvp-name" placeholder="Your Name" required>
+                        <input type="email" id="rsvp-email" placeholder="Your Email" required>
+                        <button type="submit" class="rsvp-submit-btn">I'll Be There</button>
+                        <div id="response-message"></div>
+                    </form>
+                    <div class="btn-group">
+                        <button id="save-date-btn" class="save-date-btn">Save the Date</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="creator-tab">
+            <h2>Customize Your Invitation</h2>
+            <div class="theme-selector">
+                <button data-theme="wedding">Wedding</button>
+                <button data-theme="birthday">Birthday</button>
+                <button data-theme="party">Party</button>
+            </div>
+            <label for="custom-title">Event Title:</label>
+            <input type="text" id="custom-title" placeholder="e.g., Emily's Baby Shower">
+            
+            <label for="custom-tagline">Tagline:</label>
+            <input type="text" id="custom-tagline" placeholder="e.g., A little one is on the way!">
+            
+            <label for="custom-person-name">Person(s) of Honor:</label>
+            <input type="text" id="custom-person-name" placeholder="e.g., John and Jane">
+            
+            <label for="custom-parents-name">Parents' Names:</label>
+            <input type="text" id="custom-parents-name" placeholder="e.g., Mr. and Mrs. Smith">
+            
+            <label for="custom-relative-name">Important Relatives (Optional):</label>
+            <textarea id="custom-relative-name" placeholder="e.g., The entire Miller family, Grandparents, etc."></textarea>
+            
+            <label for="custom-date">Date:</label>
+            <input type="date" id="custom-date">
+            
+            <label for="custom-time">Time:</label>
+            <input type="time" id="custom-time">
+            
+            <label for="custom-location">Location:</label>
+            <textarea id="custom-location" placeholder="e.g., The Green Gardens, 123 Maple St., Hyderabad, Telangana"></textarea>
+            
+            <button id="share-link-btn">Generate Shareable Link</button>
+            <div id="generated-link-container">
+                <label for="share-link">Share This Link:</label>
+                <input type="text" id="share-link" readonly>
+                <button id="copy-btn">Copy Link</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.tab-selector button');
+            const invitationContainer = document.getElementById('invitation-container');
+            const customTitleInput = document.getElementById('custom-title');
+            const customTaglineInput = document.getElementById('custom-tagline');
+            const customPersonInput = document.getElementById('custom-person-name');
+            const customParentsInput = document.getElementById('custom-parents-name');
+            const customRelativesInput = document.getElementById('custom-relative-name');
+            const customDateInput = document.getElementById('custom-date');
+            const customTimeInput = document.getElementById('custom-time');
+            const customLocationInput = document.getElementById('custom-location');
+            const shareLinkBtn = document.getElementById('share-link-btn');
+            const generatedLinkContainer = document.getElementById('generated-link-container');
+            const shareLinkInput = document.getElementById('share-link');
+            const copyBtn = document.getElementById('copy-btn');
+            const themeButtons = document.querySelectorAll('.theme-selector button');
+            const rsvpForm = document.getElementById('rsvp-form');
+            const responseMessage = document.getElementById('response-message');
+            const saveDateBtn = document.getElementById('save-date-btn');
+
+            let countdownInterval;
+
+            const themes = {
+                wedding: {
+                    title: "A Sacred Union",
+                    tagline: "Together, we start our forever.",
+                    person: "Emma & Liam",
+                    parents: "With the blessings of Mr. & Mrs. Davis and Mr. & Mrs. Miller",
+                    relatives: "Grandparents, Aunts, Uncles",
+                    date: "December 25, 2025",
+                    time: "6:00 PM",
+                    location: "The Grand Ballroom, Hyderabad",
+                    eventDate: "December 25, 2025 18:00:00"
+                },
+                birthday: {
+                    title: "Let's Celebrate!",
+                    tagline: "Another year, more memories to make.",
+                    person: "Oliver's 10th Birthday Bash",
+                    parents: "Hosted by his loving parents, Mr. & Mrs. White",
+                    relatives: "Friends and Family",
+                    date: "January 15, 2026",
+                    time: "7:30 PM",
+                    location: "The Rooftop Lounge, Hyderabad",
+                    eventDate: "January 15, 2026 19:30:00"
+                },
+                party: {
+                    title: "You're Invited!",
+                    tagline: "Get ready to dance the night away.",
+                    person: "The Johnson Family Gathering",
+                    parents: "",
+                    relatives: "For the entire extended family and friends",
+                    date: "February 20, 2026",
+                    time: "9:00 PM",
+                    location: "The Hideout Bar & Lounge, Hyderabad",
+                    eventDate: "February 20, 2026 21:00:00"
+                }
+            };
+
+            // Tab functionality
+            tabs.forEach(button => {
+                button.addEventListener('click', () => {
+                    document.querySelectorAll('div[id$="-tab"]').forEach(tab => tab.style.display = 'none');
+                    const targetTab = document.querySelector(`#${button.dataset.tab}`);
+                    targetTab.style.display = 'flex'; // Use flex for creator tab for vertical layout
+                    tabs.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                });
+            });
+
+            // Live customization logic
+            function updateCustomInvitation() {
+                const customDate = customDateInput.value;
+                const customTime = customTimeInput.value;
+                const fullDate = customDate && customTime ? new Date(`${customDate}T${customTime}:00`) : null;
+
+                const customData = {
+                    title: customTitleInput.value || "Your Event Title",
+                    tagline: customTaglineInput.value || "A tagline for your event.",
+                    person: customPersonInput.value,
+                    parents: customParentsInput.value,
+                    relatives: customRelativesInput.value,
+                    date: customDate ? new Date(customDate).toDateString() : "Select a date",
+                    time: customTime || "Select a time",
+                    location: customLocationInput.value || "Your event location",
+                    eventDate: fullDate ? fullDate.toISOString() : null
+                };
+                renderInvitation(customData, 'default');
+            }
+            [customTitleInput, customTaglineInput, customPersonInput, customParentsInput, customRelativesInput, customDateInput, customTimeInput, customLocationInput].forEach(input => {
+                input.addEventListener('input', updateCustomInvitation);
+            });
+
+            // Theme selection logic
+            themeButtons.forEach(button => {
+                button.addEventListener('click', (event) => {
+                    const theme = event.target.dataset.theme;
+                    renderInvitation(themes[theme], theme);
+                    // Populate creator form with theme data
+                    customTitleInput.value = themes[theme].title;
+                    customTaglineInput.value = themes[theme].tagline;
+                    customPersonInput.value = themes[theme].person;
+                    customParentsInput.value = themes[theme].parents;
+                    customRelativesInput.value = themes[theme].relatives;
+                    customLocationInput.value = themes[theme].location; // Populate location too
+                    // Date/Time inputs are trickier to populate from a string, so we'll leave them to manual entry for simplicity or add parsing if needed.
+                    // For now, if you want theme dates/times to populate, you'd need to parse them into 'YYYY-MM-DD' and 'HH:MM' format.
+                    // Example for date: customDateInput.value = new Date(themes[theme].date).toISOString().split('T')[0];
+                });
+            });
+
+            // Render invitation based on data and theme
+            function renderInvitation(data, themeClass) {
+                document.body.className = `${themeClass}-theme`;
+                invitationContainer.className = `${themeClass}-theme`; // Apply theme class to container for consistent styling
+
+                document.getElementById('event-title').textContent = data.title;
+                document.getElementById('event-tagline').textContent = data.tagline;
+                document.getElementById('person-name').textContent = data.person;
+                document.getElementById('parents-name').textContent = data.parents;
+                document.getElementById('relative-name').textContent = data.relatives;
+                document.getElementById('event-date').textContent = data.date;
+                document.getElementById('event-time').textContent = data.time;
+                document.getElementById('event-location').textContent = data.location;
+                
+                if (countdownInterval) clearInterval(countdownInterval);
+                if (data.eventDate) startCountdown(data.eventDate);
+            }
+
+            // Countdown Timer logic
+            function startCountdown(dateString) {
+                const countdownDate = new Date(dateString).getTime();
+                countdownInterval = setInterval(() => {
+                    const now = new Date().getTime();
+                    const distance = countdownDate - now;
+
+                    if (distance < 0) {
+                        clearInterval(countdownInterval);
+                        document.getElementById('countdown-timer').innerHTML = "<h2>The event has passed!</h2>";
+                        return;
+                    }
+
+                    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                    document.getElementById('days').innerText = String(days).padStart(2, '0');
+                    document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+                    document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
+                    document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
+                }, 1000);
+            }
+
+            // RSVP Form Validation (Client-side only)
+            rsvpForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const name = document.getElementById('rsvp-name').value;
+                const email = document.getElementById('rsvp-email').value;
+                if (name.length > 0 && email.length > 0) {
+                    responseMessage.textContent = "Thank you for your RSVP! We look forward to seeing you.";
+                    responseMessage.className = 'success-message';
+                } else {
+                    responseMessage.textContent = "Please fill in all fields.";
+                    responseMessage.className = 'error-message';
+                }
+            });
+
+            // Save the Date functionality (ICS file download)
+            saveDateBtn.addEventListener('click', () => {
+                const eventTitle = document.getElementById('event-title').textContent;
+                const eventLocation = document.getElementById('event-location').textContent;
+                const eventDate = document.getElementById('event-date').textContent;
+                const eventTime = document.getElementById('event-time').textContent;
+                
+                // Construct a valid date string for parsing, ensuring year is present.
+                // Assuming eventDate is like "Month Day, Year"
+                const fullDateTimeString = `${eventDate} ${eventTime}`;
+                const dateStart = new Date(fullDateTimeString).toISOString().replace(/[-:]|(\..*)/g, "");
+
+                const icsContent = `
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Personalized Invitation//NONSGML v1.0//EN
+BEGIN:VEVENT
+UID:${new Date().toISOString()}
+DTSTAMP:${new Date().toISOString().replace(/[-:]|(\..*)/g, "")}
+DTSTART:${dateStart}
+SUMMARY:${eventTitle}
+LOCATION:${eventLocation}
+END:VEVENT
+END:VCALENDAR
+                `.trim();
+
+                const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.setAttribute('download', 'event.ics');
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            });
+            
+            // Shareable Link Generation
+            shareLinkBtn.addEventListener('click', () => {
+                const customData = {
+                    title: customTitleInput.value,
+                    tagline: customTaglineInput.value,
+                    person: customPersonInput.value,
+                    parents: customParentsInput.value,
+                    relatives: customRelativesInput.value,
+                    date: customDateInput.value,
+                    time: customTimeInput.value,
+                    location: customLocationInput.value
+                };
+                const params = new URLSearchParams(customData).toString();
+                // Ensure the base URL is correct for sharing
+                const newUrl = `${window.location.protocol}//${window.location.host}${window.location.pathname}?${params}`;
+                shareLinkInput.value = newUrl;
+                generatedLinkContainer.style.display = 'flex';
+            });
+
+            copyBtn.addEventListener('click', () => {
+                shareLinkInput.select();
+                document.execCommand('copy');
+                alert("Link copied to clipboard!"); // User feedback
+            });
+
+            // Initial rendering based on URL parameters or a default theme
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('title')) {
+                const customData = {
+                    title: urlParams.get('title'),
+                    tagline: urlParams.get('tagline'),
+                    person: urlParams.get('person'),
+                    parents: urlParams.get('parents'),
+                    relatives: urlParams.get('relatives'),
+                    date: urlParams.get('date') ? new Date(urlParams.get('date')).toDateString() : "Select a date",
+                    time: urlParams.get('time'),
+                    location: urlParams.get('location'),
+                    eventDate: urlParams.get('date') && urlParams.get('time') ? `${urlParams.get('date')}T${urlParams.get('time')}:00` : null
+                };
+                renderInvitation(customData, 'default');
+                document.getElementById('creator-tab').style.display = 'none';
+                document.getElementById('invitation-tab').style.display = 'block';
+                tabs[0].classList.add('active');
+            } else {
+                renderInvitation(themes.wedding, 'wedding');
+                document.getElementById('creator-tab').style.display = 'none';
+                document.getElementById('invitation-tab').style.display = 'block';
+                tabs[0].classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
